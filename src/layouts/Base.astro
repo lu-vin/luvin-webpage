@@ -98,7 +98,7 @@ const ld =
       // Los enlaces de antes (todo en una página): /#faq, /#founders… llevan a su página nueva.
       path === '' && (
         <script is:inline define:vars={{ home }}>
-          var moved = { chains: 'product/#chains', client: 'product/#client', features: 'product/#features', compare: 'compare/', faq: 'faq/', founders: 'about/' }
+          var moved = { chains: 'product/workflows/#chains', client: 'product/api-client/#client', features: 'product/#features', compare: 'compare/', faq: 'faq/', founders: 'about/' }
           var to = moved[location.hash.slice(1)]
           if (to) location.replace(home + to)
         </script>
@@ -125,7 +125,7 @@ const ld =
                   <div class="pm-col">
                     <p class="pm-label">{g.label}</p>
                     {g.items.map((f) => (
-                      <a class="pm-item" href={`${home}product/#${f.id}`}>
+                      <a class="pm-item" href={f.page ? `${home}product/${f.page}` : `${home}product/#${f.id}`}>
                         <span class="pm-ico">
                           <Icon name={f.icon} size={18} />
                         </span>
@@ -174,7 +174,7 @@ const ld =
                     <div class="pm-m-group">
                       <p class="pm-label">{g.label}</p>
                       {g.items.map((f) => (
-                        <a href={`${home}product/#${f.id}`}>{f.title}</a>
+                        <a href={f.page ? `${home}product/${f.page}` : `${home}product/#${f.id}`}>{f.title}</a>
                       ))}
                     </div>
                   ))}

@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro'
+import ApiClientPage from '../../../components/product/ApiClientPage.astro'
+import { strings } from '../../../i18n/strings'
+
+const lang = 'es'
+const meta = strings[lang].pages.apiClient
+---
+
+<Base lang={lang} path="product/api-client/" title={meta.metaTitle} description={meta.metaDescription}>
+  <ApiClientPage lang={lang} />
+</Base>

@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro'
 
 export const prerender = true
 
-const pages = ['', 'product/', 'compare/', 'compare/postman-flows/', 'about/', 'faq/']
+const pages = ['', 'product/', 'product/workflows/', 'product/api-client/', 'product/contracts/', 'compare/', 'compare/postman-flows/', 'about/', 'faq/']
 
 export const GET: APIRoute = ({ site }) => {
   const url = (lang: 'en' | 'es', page: string) => new URL((lang === 'en' ? '/' : '/es/') + page, site).href

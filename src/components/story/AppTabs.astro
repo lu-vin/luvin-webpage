@@ -7,8 +7,9 @@ import type { Lang } from '../../i18n/strings'
 interface Props {
   lang: Lang
   id: string
-  kicker: string
-  title: string
+  /** Sin título, la sección es solo las pestañas (la página ya tiene su titular). */
+  kicker?: string
+  title?: string
   lead?: string
   tabs: { label: string; media: string; video?: boolean; caption: string; alt: string }[]
 }
@@ -16,13 +17,17 @@ const { lang, id, kicker, title, lead, tabs } = Astro.props
 const media = `/media/app/${lang}`
 ---
 
-<section id={id} class="st-app">
+<section id={id} class:list={['st-app', !title && 'st-app-bare']}>
   <div class="container">
-    <div class="center narrow reveal">
-      <p class="kicker">{kicker}</p>
-      <h2 class="st-big">{title}</h2>
-      {lead && <p class="st-sub">{lead}</p>}
-    </div>
+    {
+      title && (
+        <div class="center narrow reveal">
+          <p class="kicker">{kicker}</p>
+          <h2 class="st-big">{title}</h2>
+          {lead && <p class="st-sub">{lead}</p>}
+        </div>
+      )
+    }
     <div class="ap-tabs reveal" role="tablist">
       {
         tabs.map((tab, i) => (
@@ -113,6 +118,7 @@ const media = `/media/app/${lang}`
 
 <style is:global>
   .st-app { padding: 140px 0 130px; overflow: hidden; background: radial-gradient(1100px 600px at 50% 60%, rgba(47, 143, 63, .12), transparent 70%); }
+  .st-app-bare { padding: 8px 0 40px; }
   .ap-tabs { margin: 40px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: fit-content; max-width: 100%; padding: 5px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-hi); }
   .ap-tab { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; transition: background .25s, color .25s; }
   .ap-tab[aria-selected='true'] { background: var(--brand); color: #fff; }

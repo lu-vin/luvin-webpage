@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'
+import ContractsPage from '../../components/product/ContractsPage.astro'
+import { strings } from '../../i18n/strings'
+
+const lang = 'en'
+const meta = strings[lang].pages.contracts
+---
+
+<Base lang={lang} path="product/contracts/" title={meta.metaTitle} description={meta.metaDescription}>
+  <ContractsPage lang={lang} />
+</Base>
