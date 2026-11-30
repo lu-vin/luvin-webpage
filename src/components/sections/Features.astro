@@ -1,4 +1,6 @@
 ---
+// Funciones de /product, en tres grupos: Workflows, API Client y Equipo. Cada grupo y cada tarjeta
+// tienen su ancla (el menú Producto de Base.astro enlaza aquí). Los textos: strings.features.
 import { strings, type Lang } from '../../i18n/strings'
 import Icon from '../Icon.astro'
 
@@ -15,17 +17,50 @@ const t = strings[lang]
     <div class="center narrow reveal">
       <p class="kicker">{t.features.kicker}</p>
       <h2>{t.features.title}</h2>
+      <p class="ft-lead">{t.features.lead}</p>
     </div>
-    <div class="grid-3">
-      {
-        t.features.items.map((f) => (
-          <div class="card feature reveal">
-            <span class="ico"><Icon name={f.icon} /></span>
-            <h3>{f.title}</h3>
-            <p>{f.body}</p>
+    {
+      t.features.groups.map((g) => (
+        <div id={g.id} class="ft-group">
+          <div class="ft-head reveal">
+            <h3>{g.label}</h3>
+            <p>{g.lead}</p>
           </div>
-        ))
-      }
-    </div>
+          <div class="grid-3">
+            {g.items.map((f) => (
+              <div id={f.id} class:list={['card feature reveal ft-card', f.span && `ft-span-${f.span}`, f.span === 2 && 'ft-key']}>
+                <span class="ico">
+                  <Icon name={f.icon} />
+                </span>
+                <h4>{f.title}</h4>
+                <p>{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>
+
+<style>
+  .ft-lead { margin-top: 16px; color: var(--muted); font-size: 18px; }
+  .ft-group { margin-top: 64px; scroll-margin-top: 90px; }
+  .ft-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .ft-head h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+  .ft-head p { color: var(--muted); font-size: 16px; }
+  .ft-group .grid-3 { margin-top: 0; }
+  .ft-card { scroll-margin-top: 90px; }
+  .ft-card:target { border-color: var(--node); }
+  .ft-card h4 { margin-top: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .ft-span-2 { grid-column: span 2; }
+  .ft-span-3 { grid-column: span 3; }
+  .ft-key { border-color: var(--brand); background: var(--card-hi); }
+  /* En dos columnas, la tarjeta ancha de Equipo ocupa una sola y completa la fila. */
+  @media (max-width: 960px) {
+    .ft-span-3 { grid-column: auto; }
+  }
+  @media (max-width: 600px) {
+    .ft-span-2, .ft-span-3 { grid-column: auto; }
+  }
+</style>

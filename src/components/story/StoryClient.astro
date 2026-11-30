@@ -11,7 +11,7 @@ interface Props {
 const { lang } = Astro.props
 const t = strings[lang]
 const c = t.client
-const env = t.features.items.find((f) => f.icon === 'lock')!
+const env = t.features.groups.flatMap((g) => g.items).find((f) => f.id === 'environments')!
 // Cada pestaña lleva el texto de su función, que ya existe en el sitio.
 const captions = [c.items[0].body, c.items[3].body, env.body, c.items[2].body, c.items[1].body]
 const tabs = t.pages.story.client.tabs.map((tab, i) => ({ ...tab, caption: captions[i] }))

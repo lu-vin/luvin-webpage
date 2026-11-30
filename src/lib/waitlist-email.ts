@@ -1,7 +1,7 @@
 // Correo de bienvenida de la lista de espera. Se arma con los mismos textos del sitio
 // (src/i18n/strings.ts), así que si cambia la página, cambia el correo.
 // HTML con tablas y estilos en línea porque es lo único que respetan todos los clientes de correo.
-import { strings, type Lang } from '../i18n/strings'
+import { menuFeatures, strings, type Lang } from '../i18n/strings'
 
 export interface Signup {
   name: string
@@ -37,6 +37,7 @@ const list = (rows: { title: string; body: string }[], numbered = false) =>
 // `site`: dominio para los enlaces. `assets`: de dónde se cargan las imágenes (ver /api/waitlist).
 export function welcomeEmail(s: Signup, site: string, assets: string = site) {
   const t = strings[s.lang]
+  const features = menuFeatures(s.lang).flatMap((g) => g.items)
   const e = t.email
   const home = new URL(s.lang === 'en' ? '/' : '/es/', site).href
   // Imágenes livianas de public/media/email.
@@ -71,7 +72,7 @@ export function welcomeEmail(s: Signup, site: string, assets: string = site) {
     <a href="${home}product/#design"><img src="${img('builder')}" width="536" alt="${esc(t.showcase[0]!.alt)}" style="display:block;width:100%;height:auto;margin:6px 0 0;border:1px solid ${C.line};border-radius:10px;"></a>
 
     ${h2(e.featuresTitle)}
-    ${list(t.features.items)}
+    ${list(features)}
     <a href="${home}product/#design"><img src="${img('results')}" width="536" alt="${esc(t.showcase[1]!.alt)}" style="display:block;width:100%;height:auto;margin:6px 0 0;border:1px solid ${C.line};border-radius:10px;"></a>
 
     ${h2(e.whoTitle)}
@@ -104,7 +105,7 @@ export function welcomeEmail(s: Signup, site: string, assets: string = site) {
     `\n${e.whatTitle.toUpperCase()}\n${t.hero.lead}\n${t.hero.note}`,
     `\n${e.problemTitle.toUpperCase()}\n${t.problem.body}\n${t.problem.answer}`,
     `\n${e.howTitle.toUpperCase()}\n${t.how.steps.map((s, i) => `${i + 1}. ${s.title}. ${s.body}`).join('\n')}`,
-    `\n${e.featuresTitle.toUpperCase()}\n${t.features.items.map((f) => `- ${f.title}. ${f.body}`).join('\n')}`,
+    `\n${e.featuresTitle.toUpperCase()}\n${features.map((f) => `- ${f.title}. ${f.body}`).join('\n')}`,
     `\n${e.whoTitle.toUpperCase()}\n${t.who.items.map((w) => `- ${w.title}. ${w.body}`).join('\n')}`,
     `\n${e.nextTitle.toUpperCase()}\n${e.next}`,
     `\n${e.cta}: ${home}`,
