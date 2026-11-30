@@ -2,7 +2,8 @@
 import '@fontsource-variable/inter/index.css'
 import '../styles/global.css'
 import Wordmark from '../components/Wordmark.astro'
-import { strings, type Lang } from '../i18n/strings'
+import Icon from '../components/Icon.astro'
+import { menuFeatures, strings, type Lang } from '../i18n/strings'
 import { commerce } from '../i18n/commerce'
 import { commercePages, commerceVisible } from '../lib/commerce'
 
@@ -29,6 +30,12 @@ const links = [
   { id: 'faq', label: t.nav.faq },
 ]
 const current = path.split('/')[0]
+// El menú Producto: las funciones por grupo, cada una con su ancla en /product (sección Funciones),
+// y enlaces a la documentación pública.
+const menu = menuFeatures(lang)
+const pm = t.productMenu
+const docs = 'https://docs.lu-vin.com' + (lang === 'es' ? '/es' : '')
+const chevron = '<path d="m6 9 6 6 6-6"/>'
 // Datos estructurados (schema.org) solo en la portada: Luvin es una organización con este sitio oficial
 // y una app de desarrollo para macOS y Windows. Sin precios: todavía no son públicos.
 const root = new URL('/', Astro.site).href
@@ -107,7 +114,41 @@ const ld =
           <Wordmark size={26} />
         </a>
         <nav class="nav" aria-label="Main">
-          {links.map((l) => (
+          <details class="pm">
+            <summary class:list={['pm-toggle', current === 'product' && 'is-current']}>
+              {t.nav.product}
+              <svg class="pm-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={chevron} />
+            </summary>
+            <div class="pm-panel">
+              <div class="pm-groups">
+                {menu.map((g) => (
+                  <div class="pm-col">
+                    <p class="pm-label">{g.label}</p>
+                    {g.items.map((f) => (
+                      <a class="pm-item" href={`${home}product/#${f.id}`}>
+                        <span class="pm-ico">
+                          <Icon name={f.icon} size={18} />
+                        </span>
+                        <span class="pm-text">
+                          <span class="pm-title">{f.title}</span>
+                          <span class="pm-body">{f.body}</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div class="pm-foot">
+                <a class="pm-all" href={`${home}product/`} aria-current={current === 'product' ? 'page' : undefined}>
+                  {pm.seeAll} →
+                </a>
+                <span class="pm-gap" />
+                <a href={`${docs}/recipes/overview/`}>{pm.examples}</a>
+                <a href={`${docs}/`}>{pm.docs}</a>
+              </div>
+            </div>
+          </details>
+          {links.slice(1).map((l) => (
             <a href={`${home}${l.id}/`} aria-current={current === l.id ? 'page' : undefined}>
               {l.label}
             </a>
@@ -123,7 +164,27 @@ const ld =
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             </summary>
             <nav class="menu-panel" aria-label={t.nav.menu}>
-              {links.map((l) => (
+              <details class="pm-m">
+                <summary class:list={[current === 'product' && 'is-current']}>
+                  {t.nav.product}
+                  <svg class="pm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={chevron} />
+                </summary>
+                <div class="pm-m-body">
+                  {menu.map((g) => (
+                    <div class="pm-m-group">
+                      <p class="pm-label">{g.label}</p>
+                      {g.items.map((f) => (
+                        <a href={`${home}product/#${f.id}`}>{f.title}</a>
+                      ))}
+                    </div>
+                  ))}
+                  <a class="pm-all" href={`${home}product/`} aria-current={current === 'product' ? 'page' : undefined}>
+                    {pm.seeAll} →
+                  </a>
+                  <a class="pm-m-sub" href={`${docs}/recipes/overview/`}>{pm.examples}</a>
+                </div>
+              </details>
+              {links.slice(1).map((l) => (
                 <a href={`${home}${l.id}/`} aria-current={current === l.id ? 'page' : undefined}>
                   {l.label}
                 </a>
@@ -168,6 +229,19 @@ const ld =
       // El menú del teléfono se cierra al elegir una sección; la cabecera se marca al bajar.
       const menu = document.querySelector<HTMLDetailsElement>('.menu')
       menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.removeAttribute('open')))
+      // El menú Producto del escritorio se cierra al elegir algo, al hacer clic fuera o con Escape.
+      const pmenu = document.querySelector<HTMLDetailsElement>('.pm')
+      if (pmenu) {
+        pmenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => pmenu.removeAttribute('open')))
+        document.addEventListener('click', (e) => {
+          if (pmenu.open && !pmenu.contains(e.target as Node)) pmenu.removeAttribute('open')
+        })
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape' || !pmenu.open) return
+          pmenu.removeAttribute('open')
+          pmenu.querySelector('summary')?.focus()
+        })
+      }
       const header = document.querySelector('.site-header')
       const onScroll = () => header?.classList.toggle('scrolled', scrollY > 8)
       addEventListener('scroll', onScroll, { passive: true })

@@ -3,6 +3,23 @@
 // Todo lo que se dice de Luvin tiene que existir en la app; lo que se dice de otros productos, en su documentación pública.
 export type Lang = 'en' | 'es'
 
+/** Una función de Luvin. `menu` (texto corto) la pone en el menú Producto; `span` la ensancha en la grilla. */
+export interface Feature {
+  id: string
+  icon: string
+  title: string
+  body: string
+  menu?: string
+  menuTitle?: string
+  span?: 2 | 3
+}
+export interface FeatureGroup {
+  id: string
+  label: string
+  lead: string
+  items: Feature[]
+}
+
 const en = {
   meta: {
     title: 'Luvin · Test the chain, not just the call',
@@ -116,7 +133,7 @@ const en = {
           { label: 'Dev Tools', media: 'devtools-network', alt: 'Dev Tools Network panel with every call of a run' },
           { label: 'Environments', media: 'environment', alt: 'An environment with its base URLs and credentials' },
           { label: 'Collections', media: 'collection-overview', alt: 'A collection overview with its workflows, contracts and documentation' },
-          { label: 'Import', media: 'import-postman', alt: 'Importing a collection from Luvin, Postman or Bruno' },
+          { label: 'Import', media: 'import-postman', alt: 'Importing a collection with its folders and environments' },
         ],
       },
     },
@@ -284,14 +301,14 @@ const en = {
     lead: 'When one step fails you need to look at it on its own. Requests, collections and Dev Tools sit right next to your workflows.',
     items: [
       { icon: 'request', title: 'HTTP, GraphQL, gRPC and WebSocket', body: 'Params kept in sync with the URL, automatic headers, cookies, saved examples, and timing and size for every response.' },
-      { icon: 'import', title: 'Bring what you have', body: 'Import Postman and Bruno collections with their folders and environments, paste a cURL, or generate every request from an OpenAPI contract.' },
+      { icon: 'import', title: 'Bring your collections', body: 'Import collections with their folders, environments and scripts, paste a cURL, or generate every request from your contract.' },
       { icon: 'docs', title: 'Collections with docs', body: 'Each collection gets an overview with its workflows, last runs and contracts, plus documentation generated from them.' },
       { icon: 'terminal', title: 'Dev Tools', body: 'Console, Network with “Copy as cURL” (secrets masked), Performance and a terminal.' },
     ],
     authTitle: 'Authorization, per API or per workflow',
     auths: ['OAuth 2.0 + PKCE', 'OAuth 1.0', 'AWS Sig v4', 'API Key', 'Bearer', 'Basic', 'Digest', 'NTLM', 'WSSE', 'Akamai EdgeGrid'],
     alt: 'A request with its response, next to the collection tree',
-    altImport: 'Importing a Postman collection',
+    altImport: 'Importing a collection',
   },
   compare: {
     kicker: 'Compare',
@@ -338,21 +355,52 @@ const en = {
     ],
     verdict: 'Use Flows to automate and deploy workflows. Use Luvin to prove a chain of APIs works, and to see exactly how the data moves through it.',
   },
+  // Las funciones, en tres grupos. El menú Producto (Base.astro) muestra las que tienen `menu`, con ese
+  // texto corto; la sección Funciones de /product las muestra todas, con `body`. El `id` es el ancla.
   features: {
     kicker: 'Features',
     title: 'Everything the chain needs, in one place.',
-    items: [
-      { icon: 'chain', title: 'No more manual chains', body: 'Luvin calls every API in order, passing tokens, ids and any field from one step to the next.' },
-      { icon: 'eye', title: 'See your integrations', body: 'Every workflow is a diagram: which APIs take part, in what order, and which field feeds which parameter.' },
-      { icon: 'cases', title: 'Cases for free', body: 'Happy path, missing or invalid inputs, calls without credentials and one case per success or failure action.' },
-      { icon: 'plain', title: 'Failures in plain words', body: '“status is INACTIVE but ACTIVE was expected”, with the step and field highlighted.' },
-      { icon: 'report', title: 'A report to share', body: 'Export the results of a run as a self-contained HTML report that anyone can open.' },
-      { icon: 'dice', title: 'Test data on tap', body: '47 generators with the same names as in Postman, like {{$randomEmail}}, plus your own data cases.' },
-      { icon: 'lock', title: 'Environments and secrets', body: 'Base URLs, variables and credentials per environment. Secrets are stored encrypted on your computer, never in the files.' },
-      { icon: 'simple', title: 'Simple for everyone', body: 'A simple interface for people who only run workflows, a guided tour and ready-to-run examples.' },
-      { icon: 'git', title: 'Local and in git', body: 'No backend, no account. A workspace is a folder of plain files you review in a pull request.' },
-    ],
+    lead: 'Workflows for the chain, an API client for the single call, and what your team needs to work together.',
+    groups: [
+      {
+        id: 'workflows',
+        label: 'Workflows',
+        lead: 'See the whole chain, test it and understand it.',
+        items: [
+          { id: 'workflows-canvas', icon: 'chain', title: 'Workflows', menu: 'Your chain of APIs and events on a canvas, with the data passed from step to step.', body: 'Every API and event in order on a canvas: tokens, ids and any field pass from one step to the next, and you see where each value comes from. Build them from your requests.' },
+          { id: 'test-cases', icon: 'cases', title: 'Test cases', menu: 'Generated for you: happy path, missing data and every error route.', body: 'Happy path, missing or invalid data, calls without credentials and one case per error route. With test data ready to use.' },
+          { id: 'runner', icon: 'play', title: 'Runner', menu: 'One or many cases, with your data files, and what failed in plain words.', body: 'Run one or many cases, or one per row of your data file. Failures in plain words: “status is INACTIVE but ACTIVE was expected”.' },
+          { id: 'performance', icon: 'gauge', title: 'Performance', menu: 'Load testing: many users at once on one workflow.', body: 'Load testing: many users at once on the same workflow, with latency and errors on a chart.' },
+          { id: 'docs', icon: 'docs', title: 'Docs', menuTitle: 'Docs and reference', menu: 'Every workflow documented with your screens, and a reference always up to date.', body: 'Every workflow and request documented with the screens of your app, in a formatted editor. It travels with your files.' },
+          { id: 'reference', icon: 'reference', title: 'Reference', body: 'Every workflow reads like a reference, built from what runs: it never says something different from what happens.' },
+        ],
+      },
+      {
+        id: 'api-client',
+        label: 'API Client',
+        lead: 'And for the single call, everything you expect.',
+        items: [
+          { id: 'requests', icon: 'request', title: 'API Client', menu: 'HTTP, GraphQL, gRPC and WebSocket. Bring your collections or paste a cURL.', body: 'HTTP, GraphQL, gRPC and WebSocket: params in sync with the URL, cookies, examples, scripts and checks. Bring your collections with their folders, environments and scripts, or paste a cURL.' },
+          { id: 'mock-servers', icon: 'sim', title: 'Mock Servers', menu: 'Simulate responses to test without touching your API.', body: 'Simulate responses and test servers to walk every route without touching your API.' },
+          { id: 'environments', icon: 'shield', title: 'Environments and authorization', menu: 'From a simple token to OAuth 2.0, with secrets encrypted.', body: 'Variables per environment and anything from a simple token to OAuth 2.0, per collection, per API or per step, with secrets encrypted.' },
+          { id: 'dev-tools', icon: 'terminal', title: 'Dev Tools', menu: 'Network, console and the timing of every request.', body: 'Network, console, terminal and the timing of every request, without leaving the app.' },
+          { id: 'contracts', icon: 'contract', title: 'Contracts', menu: 'Find their errors and see which workflows each change breaks.', body: 'Luvin reviews your contract and tells you in plain words what is missing or wrong. Before you change it, see which workflows break. Try it operation by operation and generate every request from it: your tests are as good as your contract, and your contract gets better with them.', span: 2 },
+        ],
+      },
+      {
+        id: 'team',
+        label: 'Team',
+        lead: 'Your team sees what you see.',
+        items: [
+          { id: 'git', icon: 'git', title: 'Git', menu: 'Commit, branches and conflicts, with every change in plain words.', body: 'Commit, branches and conflicts step by step, with every change explained in words, not in lines of YAML.' },
+          { id: 'workspaces', icon: 'folder', title: 'Workspaces', menu: 'Your collections and workflows in your own folders, local and private.', body: 'Your collections and workflows in your own folders. No account and no server: your secrets, encrypted on your computer.' },
+          { id: 'reports', icon: 'report', title: 'Reports', menu: 'The results in a file anyone can open.', body: 'The results of a run in a file anyone can open, without installing anything.' },
+          { id: 'simple-mode', icon: 'simple', title: 'Simple mode and guided tour', body: 'People who only run workflows see a simple interface: the summary first, steps with readable names and criteria in words. A guided tour and ready-to-import examples get you started in minutes.', span: 3 },
+        ],
+      },
+    ] as FeatureGroup[],
   },
+  productMenu: { seeAll: 'See the whole product', examples: 'Examples', docs: 'Documentation' },
   who: {
     kicker: 'Who it’s for',
     title: 'For teams whose apps depend on chains of APIs.',
@@ -566,7 +614,7 @@ const es: typeof en = {
           { label: 'Dev Tools', media: 'devtools-network', alt: 'El panel Network de Dev Tools con cada llamada de una ejecución' },
           { label: 'Ambientes', media: 'environment', alt: 'Un ambiente con sus URLs base y credenciales' },
           { label: 'Colecciones', media: 'collection-overview', alt: 'El resumen de una colección con sus workflows, contratos y documentación' },
-          { label: 'Importar', media: 'import-postman', alt: 'Importar una colección de Luvin, Postman o Bruno' },
+          { label: 'Importar', media: 'import-postman', alt: 'Importar una colección con sus carpetas y ambientes' },
         ],
       },
     },
@@ -733,14 +781,14 @@ const es: typeof en = {
     lead: 'Cuando un paso falla necesitas mirarlo por separado. Requests, colecciones y Dev Tools están junto a tus workflows.',
     items: [
       { icon: 'request', title: 'HTTP, GraphQL, gRPC y WebSocket', body: 'Params sincronizados con la URL, headers automáticos, cookies, ejemplos guardados, y tiempo y tamaño de cada respuesta.' },
-      { icon: 'import', title: 'Trae lo que ya tienes', body: 'Importa colecciones de Postman y Bruno con sus carpetas y ambientes, pega un cURL o genera todos los requests desde un contrato OpenAPI.' },
+      { icon: 'import', title: 'Trae tus colecciones', body: 'Importa colecciones con sus carpetas, ambientes y scripts, pega un cURL o genera cada request desde tu contrato.' },
       { icon: 'docs', title: 'Colecciones con documentación', body: 'Cada colección tiene un resumen con sus workflows, sus últimas ejecuciones y sus contratos, y documentación generada a partir de ellos.' },
       { icon: 'terminal', title: 'Dev Tools', body: 'Console, Network con “Copiar como cURL” (con los secretos ocultos), Performance y una terminal.' },
     ],
     authTitle: 'Autorización, por API o por workflow',
     auths: ['OAuth 2.0 + PKCE', 'OAuth 1.0', 'AWS Sig v4', 'API Key', 'Bearer', 'Basic', 'Digest', 'NTLM', 'WSSE', 'Akamai EdgeGrid'],
     alt: 'Un request con su respuesta, junto al árbol de la colección',
-    altImport: 'Importar una colección de Postman',
+    altImport: 'Importar una colección',
   },
   compare: {
     kicker: 'Comparación',
@@ -790,18 +838,47 @@ const es: typeof en = {
   features: {
     kicker: 'Funciones',
     title: 'Todo lo que la cadena necesita, en un solo lugar.',
-    items: [
-      { icon: 'chain', title: 'Sin cadenas a mano', body: 'Luvin llama a cada API en orden, pasando tokens, ids y cualquier campo de un paso al siguiente.' },
-      { icon: 'eye', title: 'Ve tus integraciones', body: 'Cada workflow es un diagrama: qué APIs participan, en qué orden y qué campo alimenta qué parámetro.' },
-      { icon: 'cases', title: 'Casos sin escribirlos', body: 'Camino feliz, inputs faltantes o inválidos, llamadas sin credenciales y un caso por cada acción de éxito o de fallo.' },
-      { icon: 'plain', title: 'Fallos en lenguaje claro', body: '“status es INACTIVE pero se esperaba ACTIVE”, con el paso y el campo resaltados.' },
-      { icon: 'report', title: 'Un reporte para compartir', body: 'Exporta los resultados de una ejecución como un reporte HTML autocontenido que cualquiera puede abrir.' },
-      { icon: 'dice', title: 'Datos de prueba al instante', body: '47 generadores con los mismos nombres que en Postman, como {{$randomEmail}}, más tus propios casos de datos.' },
-      { icon: 'lock', title: 'Ambientes y secretos', body: 'URLs base, variables y credenciales por ambiente. Los secretos se guardan cifrados en tu computadora, nunca en los archivos.' },
-      { icon: 'simple', title: 'Simple para todos', body: 'Una interfaz simple para quienes solo ejecutan workflows, un tour guiado y ejemplos listos para ejecutar.' },
-      { icon: 'git', title: 'Local y en git', body: 'Sin backend ni cuenta. Un workspace es una carpeta de archivos de texto que revisas en un pull request.' },
-    ],
+    lead: 'Workflows para la cadena, un API Client para el request suelto y lo que tu equipo necesita para trabajar junto.',
+    groups: [
+      {
+        id: 'workflows',
+        label: 'Workflows',
+        lead: 'Ve la cadena entera, pruébala y entiéndela.',
+        items: [
+          { id: 'workflows-canvas', icon: 'chain', title: 'Workflows', menu: 'Tu cadena de APIs y eventos en un lienzo, con el dato que pasa de paso a paso.', body: 'Cada API y cada evento en orden en un lienzo: tokens, ids y cualquier campo pasan de un paso al siguiente, y ves de dónde viene cada dato. Ármalos desde tus requests.' },
+          { id: 'test-cases', icon: 'cases', title: 'Casos de prueba', menu: 'Se generan solos: camino feliz, datos que faltan y cada ruta de error.', body: 'Camino feliz, datos que faltan o no sirven, llamadas sin credenciales y un caso por cada ruta de error. Con datos de prueba listos.' },
+          { id: 'runner', icon: 'play', title: 'Runner', menu: 'Uno o muchos casos, con tus archivos de datos, y qué falló en palabras.', body: 'Ejecuta uno o muchos casos, o uno por cada fila de tu archivo de datos. Las fallas, en palabras: «status es INACTIVE y se esperaba ACTIVE».' },
+          { id: 'performance', icon: 'gauge', title: 'Rendimiento', menu: 'Pruebas de carga: muchos usuarios a la vez sobre un workflow.', body: 'Pruebas de carga: muchos usuarios a la vez sobre el mismo workflow, con su latencia y sus errores en un gráfico.' },
+          { id: 'docs', icon: 'docs', title: 'Docs', menuTitle: 'Docs y referencia', menu: 'Cada workflow documentado con tus pantallas, y una referencia al día.', body: 'Cada workflow y request documentado con las pantallas de tu app, con un editor con formato. Viaja con tus archivos.' },
+          { id: 'reference', icon: 'reference', title: 'Referencia', body: 'Cada workflow se lee como una referencia, armada con lo que se ejecuta: nunca dice algo distinto de lo que pasa.' },
+        ],
+      },
+      {
+        id: 'api-client',
+        label: 'API Client',
+        lead: 'Y para el request suelto, todo lo que esperas.',
+        items: [
+          { id: 'requests', icon: 'request', title: 'API Client', menu: 'HTTP, GraphQL, gRPC y WebSocket. Trae tus colecciones o pega un cURL.', body: 'HTTP, GraphQL, gRPC y WebSocket: params al día con la URL, cookies, ejemplos, scripts y comprobaciones. Trae tus colecciones con sus carpetas, ambientes y scripts, o pega un cURL.' },
+          { id: 'mock-servers', icon: 'sim', title: 'Mock Servers', menu: 'Simula respuestas para probar sin tocar tu API.', body: 'Simula respuestas y servidores de prueba para recorrer cada ruta sin tocar tu API.' },
+          { id: 'environments', icon: 'shield', title: 'Ambientes y autorización', menu: 'Del token simple a OAuth 2.0, con los secretos cifrados.', body: 'Variables por ambiente y del token simple a OAuth 2.0, por colección, por API o por paso, con los secretos cifrados.' },
+          { id: 'dev-tools', icon: 'terminal', title: 'Dev Tools', menu: 'Red, consola y el tiempo de cada request.', body: 'Red, consola, terminal y el tiempo de cada request, sin salir de la app.' },
+          { id: 'contracts', icon: 'contract', title: 'Contratos', menu: 'Encuentra sus errores y ve qué workflows rompe cada cambio.', body: 'Luvin revisa tu contrato y te dice en palabras qué le falta o qué está mal. Antes de cambiarlo, ve qué workflows se rompen. Pruébalo operación por operación y genera cada request desde él: tus pruebas son tan buenas como tu contrato, y tu contrato mejora con ellas.', span: 2 },
+        ],
+      },
+      {
+        id: 'team',
+        label: 'Equipo',
+        lead: 'Tu equipo ve lo mismo que tú.',
+        items: [
+          { id: 'git', icon: 'git', title: 'Git', menu: 'Commit, ramas y conflictos, con cada cambio dicho en palabras.', body: 'Commit, ramas y conflictos paso por paso, con cada cambio explicado en palabras y no en líneas de YAML.' },
+          { id: 'workspaces', icon: 'folder', title: 'Workspaces', menu: 'Tus colecciones y workflows en tus carpetas, locales y privados.', body: 'Tus colecciones y workflows en tus carpetas. Sin cuenta ni servidor: tus secretos, cifrados en tu computadora.' },
+          { id: 'reports', icon: 'report', title: 'Reportes', menu: 'Los resultados en un archivo que abre cualquier persona.', body: 'Los resultados de una ejecución en un archivo que abre cualquier persona, sin instalar nada.' },
+          { id: 'simple-mode', icon: 'simple', title: 'Modo simple y tour guiado', body: 'Quien solo ejecuta workflows ve una interfaz simple: el resumen primero, pasos con nombres legibles y criterios en palabras. Un tour guiado y ejemplos listos para importar ayudan a empezar en minutos.', span: 3 },
+        ],
+      },
+    ] as FeatureGroup[],
   },
+  productMenu: { seeAll: 'Ver todo el producto', examples: 'Ejemplos', docs: 'Documentación' },
   who: {
     kicker: 'Para quién es',
     title: 'Para equipos cuyas apps dependen de cadenas de APIs.',
@@ -904,3 +981,10 @@ const es: typeof en = {
 }
 
 export const strings = { en, es }
+
+/** Las funciones del menú Producto, con su texto corto (también las usa el correo de la lista de espera). */
+export const menuFeatures = (lang: Lang) =>
+  strings[lang].features.groups.map((g) => ({
+    ...g,
+    items: g.items.filter((f) => f.menu).map((f) => ({ ...f, title: f.menuTitle ?? f.title, body: f.menu! })),
+  }))
