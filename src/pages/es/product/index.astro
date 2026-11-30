@@ -1,35 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro'
-import Chains from '../../../components/sections/Chains.astro'
-import Features from '../../../components/sections/Features.astro'
-import Waitlist from '../../../components/sections/Waitlist.astro'
-import StoryHero from '../../../components/story/StoryHero.astro'
-import StoryBuild from '../../../components/story/StoryBuild.astro'
-import StoryRun from '../../../components/story/StoryRun.astro'
-import StoryCases from '../../../components/story/StoryCases.astro'
-import StoryVerdict from '../../../components/story/StoryVerdict.astro'
-import StoryStandards from '../../../components/story/StoryStandards.astro'
-import StoryApp from '../../../components/story/StoryApp.astro'
-import StorySecurity from '../../../components/story/StorySecurity.astro'
-import StoryClient from '../../../components/story/StoryClient.astro'
+import ProductHub from '../../../components/product/ProductHub.astro'
 import { strings } from '../../../i18n/strings'
 
 const lang = 'es'
-const t = strings[lang]
-const meta = t.pages.product
+const meta = strings[lang].pages.product
 ---
 
 <Base lang={lang} path="product/" title={meta.metaTitle} description={meta.metaDescription}>
-  <StoryHero lang={lang} />
-  <StoryBuild lang={lang} />
-  <StoryRun lang={lang} />
-  <StoryCases lang={lang} />
-  <StoryVerdict lang={lang} />
-  <StoryStandards lang={lang} />
-  <StorySecurity lang={lang} />
-  <StoryApp lang={lang} />
-  <Chains lang={lang} />
-  <StoryClient lang={lang} />
-  <Features lang={lang} />
-  <Waitlist lang={lang} />
+  <ProductHub lang={lang} />
 </Base>

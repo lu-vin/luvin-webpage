@@ -1,0 +1,131 @@
+---
+// /product/contracts/: lo que Luvin hace con el contrato de una API. Las escenas se dibujan en HTML
+// (no son capturas) para no mostrar nombres de estándares. Los textos: strings.pages.contracts.
+import Waitlist from '../sections/Waitlist.astro'
+import ProductHero from './ProductHero.astro'
+import { strings, type Lang } from '../../i18n/strings'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const p = strings[lang].pages.contracts
+const docs = 'https://docs.lu-vin.com' + (lang === 'es' ? '/es' : '')
+const broken = [
+  { name: 'Pokemon card', step: 'getPokemon' },
+  { name: 'Type explorer', step: 'getFirstPokemon' },
+  { name: 'Battle matchup', step: 'getRival' },
+  { name: 'Register sighting', step: 'getPokemon' },
+]
+---
+
+<ProductHero lang={lang} crumb={p.kicker} kicker={p.kicker} title={p.title} accent={p.accent} lead={p.lead} docs={{ href: `${docs}/contracts/overview/`, label: p.docs }} />
+
+<!-- Un cambio que rompe cuatro workflows -->
+<section class="container pp-stage reveal">
+  <figure class="pp-panel pp-break" aria-label={p.scene.label}>
+    <div class="pp-code" aria-hidden="true">
+      <div>/pokemon/&#123;idOrName&#125;:</div>
+      <div class="i1">get:</div>
+      <div class="i2 pp-changed">operationId: <s>getPokemon</s> <b>getPokemonByName</b></div>
+    </div>
+    <p class="pp-alert pp-alert-bad">{p.scene.bar}</p>
+    <ul class="pp-broken">
+      {
+        broken.map((b) => (
+          <li>
+            <span class="dot" aria-hidden="true" />
+            <b>{b.name}</b>
+            <span class="muted">{p.scene.issue}</span>
+            <span class="pp-mono bad">✕ {b.step}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </figure>
+</section>
+
+<section class="container pp-split">
+  <div class="pp-text reveal">
+    <p class="kicker">{p.lint.kicker}</p>
+    <h2>{p.lint.title}</h2>
+    <p class="pp-body">{p.lint.body}</p>
+  </div>
+  <div class="pp-visual pp-panel reveal">
+    <p class="pp-panel-head"><b>{p.lint.head}</b><span class="muted">pokeapi</span></p>
+    {
+      p.lint.items.map((l) => (
+        <div class="pp-row pp-lint">
+          <span class:list={['lvl', l.kind]}>{l.level}</span>
+          <span class="pp-mono muted">
+            {p.lint.line} {l.line}
+          </span>
+          <span>{l.text}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="container pp-split pp-split-rev">
+  <div class="pp-visual pp-panel pp-pad reveal">
+    <p class="pp-status"><span class="pp-mono"><b>getPokemon</b></span><span class="pp-badge warn">{p.response.status}</span></p>
+    <div class="pp-alert pp-alert-warn">
+      <b>{p.response.heading}</b>
+      <p>{p.response.message}</p>
+    </div>
+    <div class="pp-code pp-json" aria-hidden="true">
+      <div>&#123;</div>
+      <div class="i1 pp-mark">"id": <span class="warn">"25"</span>,</div>
+      <div class="i1">"name": "pikachu",</div>
+      <div class="i1">"species": &#123; "name": "pikachu" &#125;</div>
+      <div>&#125;</div>
+    </div>
+  </div>
+  <div class="pp-text reveal">
+    <p class="kicker">{p.response.kicker}</p>
+    <h2>{p.response.title}</h2>
+    <p class="pp-body">{p.response.body}</p>
+  </div>
+</section>
+
+<section class="container pp-split">
+  <div class="pp-text reveal">
+    <p class="kicker">{p.coverage.kicker}</p>
+    <h2>{p.coverage.title}</h2>
+    <p class="pp-body">{p.coverage.body}</p>
+  </div>
+  <div class="pp-visual pp-panel reveal">
+    <p class="pp-panel-head"><b>{p.coverage.head}</b><span class="pp-badge warn">{p.coverage.badge}</span></p>
+    {
+      p.coverage.rows.map((r) => (
+        <div class="pp-row pp-cov">
+          <span class="pp-mono"><b>{r.step}</b></span>
+          <span class="pp-mono muted">{r.status}</span>
+          <span>{r.text}</span>
+          <span class:list={['lvl', r.ok ? 'ok' : 'error']}>{r.ok ? `✓ ${p.coverage.handled}` : `✕ ${p.coverage.missing}`}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="container pp-block">
+  <div class="narrow center reveal">
+    <p class="kicker">{p.uses.kicker}</p>
+    <h2>{p.uses.title}</h2>
+  </div>
+  <div class="pp-uses">
+    {
+      p.uses.items.map((u) => (
+        <div class="card reveal">
+          <h3 class="pp-card-title">{u.title}</h3>
+          <p>{u.body}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="pp-note">{p.uses.note}</p>
+</section>
+
+<Waitlist lang={lang} />

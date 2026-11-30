@@ -9,6 +9,7 @@ interface Props {
 }
 const { lang } = Astro.props
 const t = strings[lang]
+const home = lang === 'en' ? '/' : '/es/'
 ---
 
 <!-- Funciones -->
@@ -25,6 +26,7 @@ const t = strings[lang]
           <div class="ft-head reveal">
             <h3>{g.label}</h3>
             <p>{g.lead}</p>
+            {g.page && <a class="ft-page" href={`${home}product/${g.page}`}>{t.productMenu.more} →</a>}
           </div>
           <div class="grid-3">
             {g.items.map((f) => (
@@ -34,6 +36,7 @@ const t = strings[lang]
                 </span>
                 <h4>{f.title}</h4>
                 <p>{f.body}</p>
+                {f.page && <a class="ft-more" href={`${home}product/${f.page}`}>{t.productMenu.more} →</a>}
               </div>
             ))}
           </div>
@@ -49,6 +52,8 @@ const t = strings[lang]
   .ft-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
   .ft-head h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
   .ft-head p { color: var(--muted); font-size: 16px; }
+  .ft-page { margin-left: auto; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .ft-more { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; text-decoration: none; }
   .ft-group .grid-3 { margin-top: 0; }
   .ft-card { scroll-margin-top: 90px; }
   .ft-card:target { border-color: var(--node); }

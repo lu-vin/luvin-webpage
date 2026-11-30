@@ -1,0 +1,44 @@
+---
+// /product/: la portada del producto. Una tarjeta por página (Workflows primero y destacado),
+// después todas las funciones (Features) y la lista de espera.
+import Features from '../sections/Features.astro'
+import Waitlist from '../sections/Waitlist.astro'
+import Icon from '../Icon.astro'
+import ProductHero from './ProductHero.astro'
+import { strings, type Lang } from '../../i18n/strings'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = strings[lang]
+const p = t.pages.product
+const home = lang === 'en' ? '/' : '/es/'
+---
+
+{/* Los enlaces de antes a una escena de /product (#design, #chains…) llevan a su página nueva. */}
+<script is:inline>
+  var movedTo = { design: 'workflows/#design', chains: 'workflows/#chains', security: 'workflows/#security', client: 'api-client/#client' }
+  var target = movedTo[location.hash.slice(1)]
+  if (target) location.replace(location.pathname + target)
+</script>
+
+<ProductHero lang={lang} kicker={p.kicker} title={p.title} lead={p.lead} />
+
+<section class="container pp-hub">
+  {
+    t.pages.hub.cards.map((c, i) => (
+      <a class:list={['card pp-hub-card reveal', i === 0 && 'pp-hub-main']} href={`${home}product/${c.page}/`}>
+        <span class="ico">
+          <Icon name={c.icon} />
+        </span>
+        <h2 class="pp-card-title">{c.title}</h2>
+        <p>{c.body}</p>
+        <span class="pp-more">{c.more} →</span>
+      </a>
+    ))
+  }
+</section>
+
+<Features lang={lang} />
+<Waitlist lang={lang} />

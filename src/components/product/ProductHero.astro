@@ -1,0 +1,44 @@
+---
+// El titular de una página de producto: migas, kicker, título, texto, los botones y lo que venga en el slot.
+import { strings, type Lang } from '../../i18n/strings'
+
+interface Props {
+  lang: Lang
+  /** Nombre de la página en las migas; sin él no hay migas (la portada de /product). */
+  crumb?: string
+  kicker: string
+  title: string
+  accent?: string
+  lead: string
+  docs?: { href: string; label: string }
+}
+const { lang, crumb, kicker, title, accent, lead, docs } = Astro.props
+const t = strings[lang]
+const home = lang === 'en' ? '/' : '/es/'
+---
+
+<section class="pp-hero">
+  <div class="pp-hero-bg" aria-hidden="true"></div>
+  <div class="container center">
+    {
+      crumb && (
+        <nav class="pp-crumb" aria-label="Breadcrumb">
+          <a href={`${home}product/`}>{t.nav.product}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{crumb}</span>
+        </nav>
+      )
+    }
+    <p class="kicker">{kicker}</p>
+    <h1>
+      {title}
+      {accent && <span class="accent">{accent}</span>}
+    </h1>
+    <p class="lead">{lead}</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#waitlist">{t.nav.waitlist}</a>
+      {docs && <a class="btn btn-ghost" href={docs.href}>{docs.label}</a>}
+    </div>
+    <slot />
+  </div>
+</section>

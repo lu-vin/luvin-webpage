@@ -11,10 +11,13 @@ export interface Feature {
   body: string
   menu?: string
   menuTitle?: string
+  /** Página propia, después de /product/ (por ejemplo 'api-client/'). */
+  page?: string
   span?: 2 | 3
 }
 export interface FeatureGroup {
   id: string
+  page?: string
   label: string
   lead: string
   items: Feature[]
@@ -33,7 +36,134 @@ const en = {
       metaDescription: 'Design a chain of API calls on a canvas, run generated cases against your API or in simulation, and read every verdict in plain words. Plus a full API client.',
       kicker: 'Product',
       title: 'Design the chain, run it, understand it.',
-      lead: 'Everything Luvin does, from drawing a workflow to the single request: with videos of the app as it is today.',
+      lead: 'Everything Luvin does, from drawing a workflow to the single request.',
+    },
+    // Las páginas de cada producto: /product/workflows/, /product/api-client/ y /product/contracts/.
+    // /product/ es la portada: una tarjeta por página y el resumen de funciones.
+    hub: {
+      cards: [
+        { page: 'workflows', icon: 'chain', title: 'Workflows', body: 'Design the chain of API calls on a canvas, generate the cases and run it against your API or in simulation.', more: 'Discover workflows' },
+        { page: 'api-client', icon: 'request', title: 'API Client', body: 'For the single request: HTTP, GraphQL, gRPC and WebSocket, your collections and their scripts.', more: 'Discover the API Client' },
+        { page: 'contracts', icon: 'contract', title: 'Contracts', body: 'Your contract, reviewed: what is missing, what a change breaks and where the API does not do what it promises.', more: 'Discover contracts' },
+      ],
+    },
+    workflows: {
+      metaTitle: 'Workflows · Luvin',
+      metaDescription: 'Design a chain of API calls on a canvas, run generated cases against your API or in simulation, and read every verdict in plain words.',
+    },
+    apiClient: {
+      metaTitle: 'API Client · Luvin',
+      metaDescription: 'Send HTTP, GraphQL, gRPC and WebSocket requests, bring your collections with their scripts, check responses without code and turn requests into a workflow.',
+      kicker: 'API Client',
+      title: 'For the single request, everything you expect.',
+      lead: 'Send requests, check every response and bring your collections with their scripts. And when one call is not enough, turn it into a workflow.',
+      docs: 'Read the docs',
+      protocols: ['HTTP', 'GraphQL', 'gRPC', 'WebSocket'],
+      import: {
+        kicker: 'Import',
+        title: 'Bring your collections, scripts included.',
+        body: [
+          'Each collection arrives with its folders, requests, examples, authorization and environments. Scripts come in complete and run as in the original once you trust the collection.',
+          'Have a cURL? Paste it and it is a request. Have the contract of the API? Generate every request from it.',
+        ],
+        card: {
+          title: 'Import collection',
+          note: 'This is what will be imported. You can rename each collection before importing.',
+          name: 'Shop API',
+          counts: [['3', 'requests'], ['1', 'folder'], ['2', 'examples'], ['1', 'environment']],
+          scripts: '5 script(s) come in complete, to the Scripts tab of the collection, its folders and its requests. They run as in the original once you trust the collection.',
+          cancel: 'Cancel',
+          confirm: 'Import (3 requests)',
+        },
+      },
+      checks: {
+        kicker: 'Checks and scripts',
+        title: 'Check the response without writing code.',
+        body: [
+          'Choose what it must meet: the status, a field of the body, the response time. It is checked on every send and in the runner, and what fails is marked.',
+          'Already have scripts? Yours run the same, before and after each request.',
+        ],
+        alt: 'Four checks on a request: three pass and one fails',
+      },
+      auth: {
+        kicker: 'Environments and authorization',
+        title: 'Every way to authenticate, with secrets encrypted.',
+        body: 'Set it per collection, per API or per step. URLs and variables change with the environment, and secrets live in your system keychain, never in your files.',
+      },
+      tools: [
+        { icon: 'sim', title: 'Mock Servers', body: 'Start a test server with its routes and responses, and try every case without touching your API.' },
+        { icon: 'terminal', title: 'Dev Tools', body: 'Network with every call, console, performance and a terminal. Copy any call as cURL, with secrets masked.' },
+        { icon: 'play', title: 'Runner', body: 'Run a whole collection, or once per row of your data file, and see what happened in each request.' },
+      ],
+      bridge: {
+        kicker: 'When one request is not enough',
+        title: 'Join your requests into a workflow.',
+        body: 'Pick the requests you already have and Luvin builds the chain: the login token and the data pass from one step to the next, without copying them by hand. Then Luvin generates the cases people forget.',
+        more: 'Discover workflows',
+        alt: 'A workflow built from two requests: create an order and get it',
+      },
+    },
+    contracts: {
+      metaTitle: 'Contracts · Luvin',
+      metaDescription: 'Luvin reviews your API contract as you write, shows which workflows a change breaks, compares every response with the contract and lists the responses your workflow does not handle.',
+      kicker: 'Contracts',
+      title: 'Your tests, as good as your contract.',
+      accent: 'Your contract, better with them.',
+      lead: 'Luvin reads the contract of your API to design, test and simulate. And while it uses it, it tells you what is missing, what a change breaks and where the API does not do what it promises.',
+      docs: 'Read the docs',
+      scene: {
+        label: 'Renaming an operation in the contract breaks the four workflows that call it.',
+        bar: 'This change breaks 4 workflow(s).',
+        issue: '1 new problem',
+      },
+      lint: {
+        kicker: 'Checks as you write',
+        title: 'It does not talk about rules. It tells you what stops your tests from working.',
+        body: 'An operation that cannot be found, a URL that cannot be built, a response that cannot be checked. Each message with its line and its level, in the language of the app.',
+        head: 'Errors (3)',
+        line: 'Line',
+        items: [
+          { level: 'Error', kind: 'error', line: 8, text: 'The path “pokemon/{idOrName}” must start with /.' },
+          { level: 'Error', kind: 'error', line: 12, text: 'The path parameter “idOrName” must have required: true.' },
+          { level: 'Warning', kind: 'warn', line: 19, text: 'GET /pokemon-species/{idOrName} doesn’t document any response.' },
+        ],
+      },
+      response: {
+        kicker: 'Every response, compared',
+        title: 'See where the API does not do what it promises.',
+        body: 'Your criteria say what a step must do. The contract says what the response must look like. If a field arrives with another type or is missing, Luvin warns you, without failing the rest of the run.',
+        status: 'Succeeded with warnings',
+        heading: 'Response out of contract',
+        message: 'The API responded 200 and the criteria were met, but the response does not match the contract: "/id": expected type integer and got "25".',
+      },
+      coverage: {
+        kicker: 'What is left to test',
+        title: 'Every documented response, and the ones you do not handle.',
+        body: 'The contract lists what each call can answer. Luvin shows which ones your workflow handles and which ones not yet, so an unexpected response does not surprise you in production.',
+        head: 'Response coverage',
+        badge: '4/11 handled',
+        handled: 'Handled',
+        missing: 'Not handled',
+        rows: [
+          { step: 'login', status: '200', text: 'Signed in', ok: true },
+          { step: '', status: '401', text: 'Wrong user or password', ok: false },
+          { step: 'createOrder', status: '201', text: 'Order created', ok: true },
+          { step: '', status: '409', text: 'Out of stock', ok: false },
+          { step: 'getOrder', status: '200', text: 'The order', ok: true },
+          { step: '', status: '404', text: 'Not found', ok: false },
+        ],
+      },
+      uses: {
+        kicker: 'From contract to tests',
+        title: 'What you already wrote works for you.',
+        items: [
+          { title: 'Each operation, a step', body: 'Drag an operation onto the canvas and it is a step, with its parameters, its body and its responses.' },
+          { title: 'Inputs and cases from the schemas', body: 'Types, required fields and allowed values create the inputs and the negative cases.' },
+          { title: 'Simulation with your examples', body: 'The examples of the contract answer when you simulate, to walk every route without touching your API.' },
+          { title: 'Try one operation alone', body: 'Call it with the server and the credentials of the active environment, without building a workflow.' },
+        ],
+        note: 'For APIs and for events. Luvin never changes your contract on its own: it only changes when you edit it.',
+      },
     },
     // Las escenas de /product (src/components/story). Solo lo que la app ya hace.
     story: {
@@ -133,7 +263,7 @@ const en = {
           { label: 'Dev Tools', media: 'devtools-network', alt: 'Dev Tools Network panel with every call of a run' },
           { label: 'Environments', media: 'environment', alt: 'An environment with its base URLs and credentials' },
           { label: 'Collections', media: 'collection-overview', alt: 'A collection overview with its workflows, contracts and documentation' },
-          { label: 'Import', media: 'import-postman', alt: 'Importing a collection with its folders and environments' },
+          { label: 'Import', media: 'import-curl', alt: 'Pasting a cURL command to turn it into a request' },
         ],
       },
     },
@@ -364,10 +494,11 @@ const en = {
     groups: [
       {
         id: 'workflows',
+        page: 'workflows/',
         label: 'Workflows',
         lead: 'See the whole chain, test it and understand it.',
         items: [
-          { id: 'workflows-canvas', icon: 'chain', title: 'Workflows', menu: 'Your chain of APIs and events on a canvas, with the data passed from step to step.', body: 'Every API and event in order on a canvas: tokens, ids and any field pass from one step to the next, and you see where each value comes from. Build them from your requests.' },
+          { id: 'workflows-canvas', page: 'workflows/', icon: 'chain', title: 'Workflows', menu: 'Your chain of APIs and events on a canvas, with the data passed from step to step.', body: 'Every API and event in order on a canvas: tokens, ids and any field pass from one step to the next, and you see where each value comes from. Build them from your requests.' },
           { id: 'test-cases', icon: 'cases', title: 'Test cases', menu: 'Generated for you: happy path, missing data and every error route.', body: 'Happy path, missing or invalid data, calls without credentials and one case per error route. With test data ready to use.' },
           { id: 'runner', icon: 'play', title: 'Runner', menu: 'One or many cases, with your data files, and what failed in plain words.', body: 'Run one or many cases, or one per row of your data file. Failures in plain words: “status is INACTIVE but ACTIVE was expected”.' },
           { id: 'performance', icon: 'gauge', title: 'Performance', menu: 'Load testing: many users at once on one workflow.', body: 'Load testing: many users at once on the same workflow, with latency and errors on a chart.' },
@@ -377,14 +508,15 @@ const en = {
       },
       {
         id: 'api-client',
+        page: 'api-client/',
         label: 'API Client',
         lead: 'And for the single call, everything you expect.',
         items: [
-          { id: 'requests', icon: 'request', title: 'API Client', menu: 'HTTP, GraphQL, gRPC and WebSocket. Bring your collections or paste a cURL.', body: 'HTTP, GraphQL, gRPC and WebSocket: params in sync with the URL, cookies, examples, scripts and checks. Bring your collections with their folders, environments and scripts, or paste a cURL.' },
+          { id: 'requests', page: 'api-client/', icon: 'request', title: 'API Client', menu: 'HTTP, GraphQL, gRPC and WebSocket. Bring your collections or paste a cURL.', body: 'HTTP, GraphQL, gRPC and WebSocket: params in sync with the URL, cookies, examples, scripts and checks. Bring your collections with their folders, environments and scripts, or paste a cURL.' },
           { id: 'mock-servers', icon: 'sim', title: 'Mock Servers', menu: 'Simulate responses to test without touching your API.', body: 'Simulate responses and test servers to walk every route without touching your API.' },
           { id: 'environments', icon: 'shield', title: 'Environments and authorization', menu: 'From a simple token to OAuth 2.0, with secrets encrypted.', body: 'Variables per environment and anything from a simple token to OAuth 2.0, per collection, per API or per step, with secrets encrypted.' },
           { id: 'dev-tools', icon: 'terminal', title: 'Dev Tools', menu: 'Network, console and the timing of every request.', body: 'Network, console, terminal and the timing of every request, without leaving the app.' },
-          { id: 'contracts', icon: 'contract', title: 'Contracts', menu: 'Find their errors and see which workflows each change breaks.', body: 'Luvin reviews your contract and tells you in plain words what is missing or wrong. Before you change it, see which workflows break. Try it operation by operation and generate every request from it: your tests are as good as your contract, and your contract gets better with them.', span: 2 },
+          { id: 'contracts', page: 'contracts/', icon: 'contract', title: 'Contracts', menu: 'Find their errors and see which workflows each change breaks.', body: 'Luvin reviews your contract and tells you in plain words what is missing or wrong. Before you change it, see which workflows break. Try it operation by operation and generate every request from it: your tests are as good as your contract, and your contract gets better with them.', span: 2 },
         ],
       },
       {
@@ -400,7 +532,7 @@ const en = {
       },
     ] as FeatureGroup[],
   },
-  productMenu: { seeAll: 'See the whole product', examples: 'Examples', docs: 'Documentation' },
+  productMenu: { more: 'Learn more', seeAll: 'See the whole product', examples: 'Examples', docs: 'Documentation' },
   who: {
     kicker: 'Who it’s for',
     title: 'For teams whose apps depend on chains of APIs.',
@@ -515,7 +647,132 @@ const es: typeof en = {
       metaDescription: 'Diseña una cadena de llamadas a APIs en un lienzo, ejecuta casos generados contra tu API o en simulación y lee cada veredicto en palabras simples. Y un cliente de APIs completo.',
       kicker: 'Producto',
       title: 'Diseña la cadena, ejecútala, entiéndela.',
-      lead: 'Todo lo que hace Luvin, desde dibujar un workflow hasta el request suelto: con videos de la app tal como es hoy.',
+      lead: 'Todo lo que hace Luvin, desde dibujar un workflow hasta el request suelto.',
+    },
+    hub: {
+      cards: [
+        { page: 'workflows', icon: 'chain', title: 'Workflows', body: 'Diseña la cadena de llamadas a APIs en un lienzo, genera los casos y ejecútala contra tu API o en simulación.', more: 'Conoce los workflows' },
+        { page: 'api-client', icon: 'request', title: 'API Client', body: 'Para el request suelto: HTTP, GraphQL, gRPC y WebSocket, tus colecciones y sus scripts.', more: 'Conoce el API Client' },
+        { page: 'contracts', icon: 'contract', title: 'Contratos', body: 'Tu contrato, revisado: qué le falta, qué rompe un cambio y dónde la API no cumple lo que promete.', more: 'Conoce los contratos' },
+      ],
+    },
+    workflows: {
+      metaTitle: 'Workflows · Luvin',
+      metaDescription: 'Diseña una cadena de llamadas a APIs en un lienzo, ejecuta casos generados contra tu API o en simulación y lee cada veredicto en palabras simples.',
+    },
+    apiClient: {
+      metaTitle: 'API Client · Luvin',
+      metaDescription: 'Envía requests HTTP, GraphQL, gRPC y WebSocket, trae tus colecciones con sus scripts, comprueba respuestas sin código y convierte tus requests en un workflow.',
+      kicker: 'API Client',
+      title: 'Para el request suelto, todo lo que esperas.',
+      lead: 'Envía requests, revisa cada respuesta e importa tus colecciones con sus scripts. Y cuando una llamada sola no alcanza, conviértela en un workflow.',
+      docs: 'Ver la documentación',
+      protocols: ['HTTP', 'GraphQL', 'gRPC', 'WebSocket'],
+      import: {
+        kicker: 'Importar',
+        title: 'Trae tus colecciones, con sus scripts.',
+        body: [
+          'Cada colección llega con sus carpetas, requests, ejemplos, autorización y ambientes. Los scripts se traen completos y corren como en el original cuando confías en la colección.',
+          '¿Tienes un cURL? Pégalo y es un request. ¿Tienes el contrato de la API? Genera cada request desde él.',
+        ],
+        card: {
+          title: 'Importar colección',
+          note: 'Esto es lo que se va a importar. Puedes cambiar el nombre de cada colección antes de importar.',
+          name: 'Shop API',
+          counts: [['3', 'requests'], ['1', 'carpeta'], ['2', 'ejemplos'], ['1', 'ambiente']],
+          scripts: '5 script(s) se traen completos, a la pestaña Scripts de la colección, sus carpetas y sus requests. Corren como en el original cuando confíes en la colección.',
+          cancel: 'Cancelar',
+          confirm: 'Importar (3 requests)',
+        },
+      },
+      checks: {
+        kicker: 'Comprobaciones y scripts',
+        title: 'Comprueba la respuesta sin escribir código.',
+        body: [
+          'Elige qué tiene que cumplir: el status, un campo del body, el tiempo de respuesta. Se revisa en cada envío y en el runner, y lo que no se cumple queda marcado.',
+          '¿Ya tienes scripts? Los tuyos corren igual, antes y después de cada request.',
+        ],
+        alt: 'Cuatro comprobaciones de un request: tres se cumplen y una falla',
+      },
+      auth: {
+        kicker: 'Ambientes y autorización',
+        title: 'Cada forma de autenticarte, con los secretos cifrados.',
+        body: 'Defínela por colección, por API o por paso. Las URLs y variables cambian con el ambiente, y los secretos viven en el llavero de tu sistema, nunca en tus archivos.',
+      },
+      tools: [
+        { icon: 'sim', title: 'Mock Servers', body: 'Levanta un servidor de prueba con sus rutas y respuestas, y prueba cada caso sin tocar tu API.' },
+        { icon: 'terminal', title: 'Dev Tools', body: 'Network con cada llamada, consola, rendimiento y una terminal. Copia cualquier llamada como cURL, con los secretos ocultos.' },
+        { icon: 'play', title: 'Runner', body: 'Ejecuta una colección entera, o una vez por cada fila de tu archivo de datos, y revisa qué pasó en cada request.' },
+      ],
+      bridge: {
+        kicker: 'Cuando un request no alcanza',
+        title: 'Junta tus requests en un workflow.',
+        body: 'Elige los requests que ya tienes y Luvin arma la cadena: el token del login y los datos pasan de un paso al siguiente, sin copiarlos a mano. Después, Luvin genera los casos que la gente olvida.',
+        more: 'Conoce los workflows',
+        alt: 'Un workflow armado desde dos requests: crear un pedido y consultarlo',
+      },
+    },
+    contracts: {
+      metaTitle: 'Contratos · Luvin',
+      metaDescription: 'Luvin revisa el contrato de tu API mientras escribes, te dice qué workflows rompe un cambio, compara cada respuesta con el contrato y lista las respuestas que tu workflow no maneja.',
+      kicker: 'Contratos',
+      title: 'Tus pruebas, tan buenas como tu contrato.',
+      accent: 'Tu contrato, mejor con ellas.',
+      lead: 'Luvin lee el contrato de tu API para diseñar, probar y simular. Y mientras lo usa, te dice qué le falta, qué rompe un cambio y dónde la API no cumple lo que promete.',
+      docs: 'Ver la documentación',
+      scene: {
+        label: 'Renombrar una operación del contrato rompe los cuatro workflows que la llaman.',
+        bar: 'Este cambio rompe 4 workflow(s).',
+        issue: '1 problema nuevo',
+      },
+      lint: {
+        kicker: 'Revisa mientras escribes',
+        title: 'No te habla de reglas. Te dice qué impide que tus pruebas funcionen.',
+        body: 'Una operación que no se encuentra, una URL que no se puede armar, una respuesta que no se puede comprobar. Cada mensaje con su línea y su nivel, en el idioma de la app.',
+        head: 'Errores (3)',
+        line: 'Línea',
+        items: [
+          { level: 'Error', kind: 'error', line: 8, text: 'La ruta «pokemon/{idOrName}» debe empezar con /.' },
+          { level: 'Error', kind: 'error', line: 12, text: 'El parámetro de ruta «idOrName» debe tener required: true.' },
+          { level: 'Advertencia', kind: 'warn', line: 19, text: 'GET /pokemon-species/{idOrName} no documenta ninguna respuesta.' },
+        ],
+      },
+      response: {
+        kicker: 'Cada respuesta, comparada',
+        title: 'Ve dónde la API no cumple lo que promete.',
+        body: 'Tus criterios dicen qué debe hacer un paso. El contrato dice cómo debe verse la respuesta. Si un campo llega con otro tipo o falta, Luvin te avisa, sin hacer fallar el resto de la ejecución.',
+        status: 'Exitoso con advertencias',
+        heading: 'Respuesta fuera de contrato',
+        message: 'La API respondió 200 y se cumplieron los criterios, pero la respuesta no cumple el contrato: "/id": se esperaba tipo integer y llegó "25".',
+      },
+      coverage: {
+        kicker: 'Lo que falta probar',
+        title: 'Cada respuesta documentada, y las que no manejas.',
+        body: 'El contrato lista lo que puede responder cada llamada. Luvin te muestra cuáles maneja tu workflow y cuáles todavía no, para que una respuesta inesperada no te sorprenda en producción.',
+        head: 'Cobertura de respuestas',
+        badge: '4/11 manejadas',
+        handled: 'Manejada',
+        missing: 'Sin manejo',
+        rows: [
+          { step: 'login', status: '200', text: 'Sesión iniciada', ok: true },
+          { step: '', status: '401', text: 'Usuario o clave incorrectos', ok: false },
+          { step: 'createOrder', status: '201', text: 'Pedido creado', ok: true },
+          { step: '', status: '409', text: 'Sin stock', ok: false },
+          { step: 'getOrder', status: '200', text: 'El pedido', ok: true },
+          { step: '', status: '404', text: 'No existe', ok: false },
+        ],
+      },
+      uses: {
+        kicker: 'Del contrato a tus pruebas',
+        title: 'Lo que ya escribiste trabaja por ti.',
+        items: [
+          { title: 'Cada operación, un paso', body: 'Arrastra una operación al lienzo y es un paso, con sus parámetros, su body y sus respuestas.' },
+          { title: 'Inputs y casos desde los schemas', body: 'Los tipos, los obligatorios y los valores permitidos crean los inputs y los casos negativos.' },
+          { title: 'Simulación con tus ejemplos', body: 'Los ejemplos del contrato responden cuando simulas, para recorrer cada ruta sin tocar tu API.' },
+          { title: 'Prueba una operación sola', body: 'Llámala con el servidor y las credenciales del ambiente activo, sin armar un workflow.' },
+        ],
+        note: 'Para APIs y para eventos. Luvin nunca cambia tu contrato por su cuenta: solo cambia cuando tú lo editas.',
+      },
     },
     story: {
       hero: {
@@ -614,7 +871,7 @@ const es: typeof en = {
           { label: 'Dev Tools', media: 'devtools-network', alt: 'El panel Network de Dev Tools con cada llamada de una ejecución' },
           { label: 'Ambientes', media: 'environment', alt: 'Un ambiente con sus URLs base y credenciales' },
           { label: 'Colecciones', media: 'collection-overview', alt: 'El resumen de una colección con sus workflows, contratos y documentación' },
-          { label: 'Importar', media: 'import-postman', alt: 'Importar una colección con sus carpetas y ambientes' },
+          { label: 'Importar', media: 'import-curl', alt: 'Pegar un comando cURL para convertirlo en un request' },
         ],
       },
     },
@@ -842,10 +1099,11 @@ const es: typeof en = {
     groups: [
       {
         id: 'workflows',
+        page: 'workflows/',
         label: 'Workflows',
         lead: 'Ve la cadena entera, pruébala y entiéndela.',
         items: [
-          { id: 'workflows-canvas', icon: 'chain', title: 'Workflows', menu: 'Tu cadena de APIs y eventos en un lienzo, con el dato que pasa de paso a paso.', body: 'Cada API y cada evento en orden en un lienzo: tokens, ids y cualquier campo pasan de un paso al siguiente, y ves de dónde viene cada dato. Ármalos desde tus requests.' },
+          { id: 'workflows-canvas', page: 'workflows/', icon: 'chain', title: 'Workflows', menu: 'Tu cadena de APIs y eventos en un lienzo, con el dato que pasa de paso a paso.', body: 'Cada API y cada evento en orden en un lienzo: tokens, ids y cualquier campo pasan de un paso al siguiente, y ves de dónde viene cada dato. Ármalos desde tus requests.' },
           { id: 'test-cases', icon: 'cases', title: 'Casos de prueba', menu: 'Se generan solos: camino feliz, datos que faltan y cada ruta de error.', body: 'Camino feliz, datos que faltan o no sirven, llamadas sin credenciales y un caso por cada ruta de error. Con datos de prueba listos.' },
           { id: 'runner', icon: 'play', title: 'Runner', menu: 'Uno o muchos casos, con tus archivos de datos, y qué falló en palabras.', body: 'Ejecuta uno o muchos casos, o uno por cada fila de tu archivo de datos. Las fallas, en palabras: «status es INACTIVE y se esperaba ACTIVE».' },
           { id: 'performance', icon: 'gauge', title: 'Rendimiento', menu: 'Pruebas de carga: muchos usuarios a la vez sobre un workflow.', body: 'Pruebas de carga: muchos usuarios a la vez sobre el mismo workflow, con su latencia y sus errores en un gráfico.' },
@@ -855,14 +1113,15 @@ const es: typeof en = {
       },
       {
         id: 'api-client',
+        page: 'api-client/',
         label: 'API Client',
         lead: 'Y para el request suelto, todo lo que esperas.',
         items: [
-          { id: 'requests', icon: 'request', title: 'API Client', menu: 'HTTP, GraphQL, gRPC y WebSocket. Trae tus colecciones o pega un cURL.', body: 'HTTP, GraphQL, gRPC y WebSocket: params al día con la URL, cookies, ejemplos, scripts y comprobaciones. Trae tus colecciones con sus carpetas, ambientes y scripts, o pega un cURL.' },
+          { id: 'requests', page: 'api-client/', icon: 'request', title: 'API Client', menu: 'HTTP, GraphQL, gRPC y WebSocket. Trae tus colecciones o pega un cURL.', body: 'HTTP, GraphQL, gRPC y WebSocket: params al día con la URL, cookies, ejemplos, scripts y comprobaciones. Trae tus colecciones con sus carpetas, ambientes y scripts, o pega un cURL.' },
           { id: 'mock-servers', icon: 'sim', title: 'Mock Servers', menu: 'Simula respuestas para probar sin tocar tu API.', body: 'Simula respuestas y servidores de prueba para recorrer cada ruta sin tocar tu API.' },
           { id: 'environments', icon: 'shield', title: 'Ambientes y autorización', menu: 'Del token simple a OAuth 2.0, con los secretos cifrados.', body: 'Variables por ambiente y del token simple a OAuth 2.0, por colección, por API o por paso, con los secretos cifrados.' },
           { id: 'dev-tools', icon: 'terminal', title: 'Dev Tools', menu: 'Red, consola y el tiempo de cada request.', body: 'Red, consola, terminal y el tiempo de cada request, sin salir de la app.' },
-          { id: 'contracts', icon: 'contract', title: 'Contratos', menu: 'Encuentra sus errores y ve qué workflows rompe cada cambio.', body: 'Luvin revisa tu contrato y te dice en palabras qué le falta o qué está mal. Antes de cambiarlo, ve qué workflows se rompen. Pruébalo operación por operación y genera cada request desde él: tus pruebas son tan buenas como tu contrato, y tu contrato mejora con ellas.', span: 2 },
+          { id: 'contracts', page: 'contracts/', icon: 'contract', title: 'Contratos', menu: 'Encuentra sus errores y ve qué workflows rompe cada cambio.', body: 'Luvin revisa tu contrato y te dice en palabras qué le falta o qué está mal. Antes de cambiarlo, ve qué workflows se rompen. Pruébalo operación por operación y genera cada request desde él: tus pruebas son tan buenas como tu contrato, y tu contrato mejora con ellas.', span: 2 },
         ],
       },
       {
@@ -878,7 +1137,7 @@ const es: typeof en = {
       },
     ] as FeatureGroup[],
   },
-  productMenu: { seeAll: 'Ver todo el producto', examples: 'Ejemplos', docs: 'Documentación' },
+  productMenu: { more: 'Conoce más', seeAll: 'Ver todo el producto', examples: 'Ejemplos', docs: 'Documentación' },
   who: {
     kicker: 'Para quién es',
     title: 'Para equipos cuyas apps dependen de cadenas de APIs.',

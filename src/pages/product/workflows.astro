@@ -1,0 +1,31 @@
+---
+// La historia de los workflows, escena por escena (src/components/story). Antes estaba en /product.
+import Base from '../../layouts/Base.astro'
+import Chains from '../../components/sections/Chains.astro'
+import Waitlist from '../../components/sections/Waitlist.astro'
+import StoryHero from '../../components/story/StoryHero.astro'
+import StoryBuild from '../../components/story/StoryBuild.astro'
+import StoryRun from '../../components/story/StoryRun.astro'
+import StoryCases from '../../components/story/StoryCases.astro'
+import StoryVerdict from '../../components/story/StoryVerdict.astro'
+import StoryStandards from '../../components/story/StoryStandards.astro'
+import StoryApp from '../../components/story/StoryApp.astro'
+import StorySecurity from '../../components/story/StorySecurity.astro'
+import { strings } from '../../i18n/strings'
+
+const lang = 'en'
+const meta = strings[lang].pages.workflows
+---
+
+<Base lang={lang} path="product/workflows/" title={meta.metaTitle} description={meta.metaDescription}>
+  <StoryHero lang={lang} />
+  <StoryBuild lang={lang} />
+  <StoryRun lang={lang} />
+  <StoryCases lang={lang} />
+  <StoryVerdict lang={lang} />
+  <StoryStandards lang={lang} />
+  <StorySecurity lang={lang} />
+  <StoryApp lang={lang} />
+  <Chains lang={lang} />
+  <Waitlist lang={lang} />
+</Base>

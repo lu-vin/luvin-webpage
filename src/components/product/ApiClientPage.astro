@@ -1,0 +1,101 @@
+---
+// /product/api-client/: el cliente de APIs. Las pestañas con la app (AppTabs) conservan el ancla #client,
+// donde Base.astro lleva los enlaces viejos a /#client. Los textos: strings.pages.apiClient.
+import AppTabs from '../story/AppTabs.astro'
+import Icon from '../Icon.astro'
+import Waitlist from '../sections/Waitlist.astro'
+import ProductHero from './ProductHero.astro'
+import { strings, type Lang } from '../../i18n/strings'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = strings[lang]
+const p = t.pages.apiClient
+const c = t.client
+const home = lang === 'en' ? '/' : '/es/'
+const docs = 'https://docs.lu-vin.com' + (lang === 'es' ? '/es' : '')
+const media = `/media/app/${lang}`
+const env = t.features.groups.flatMap((g) => g.items).find((f) => f.id === 'environments')!
+// Cada pestaña lleva el texto de su función, que ya existe en el sitio.
+const captions = [c.items[0].body, c.items[3].body, env.body, c.items[2].body, c.items[1].body]
+const tabs = t.pages.story.client.tabs.map((tab, i) => ({ ...tab, caption: captions[i] }))
+---
+
+<ProductHero lang={lang} crumb={p.kicker} kicker={p.kicker} title={p.title} lead={p.lead} docs={{ href: `${docs}/requests/overview/`, label: p.docs }}>
+  <ul class="pp-chips">{p.protocols.map((x) => <li class="pp-chip">{x}</li>)}</ul>
+</ProductHero>
+
+<AppTabs lang={lang} id="client" tabs={tabs} />
+
+<section class="container pp-split">
+  <div class="pp-text reveal">
+    <p class="kicker">{p.import.kicker}</p>
+    <h2>{p.import.title}</h2>
+    {p.import.body.map((b) => <p class="pp-body">{b}</p>)}
+  </div>
+  <div class="pp-visual pp-dialog reveal" aria-hidden="true">
+    <p class="pp-dialog-title">{p.import.card.title}</p>
+    <p class="pp-dialog-note">{p.import.card.note}</p>
+    <div class="pp-dialog-box">
+      <div class="pp-dialog-name">{p.import.card.name}</div>
+      <p class="pp-dialog-counts">{p.import.card.counts.map(([n, w]) => <span><b>{n}</b> {w}</span>)}</p>
+      <p class="pp-dialog-scripts">{p.import.card.scripts}</p>
+    </div>
+    <div class="pp-dialog-actions">
+      <span class="pp-dialog-btn">{p.import.card.cancel}</span>
+      <span class="pp-dialog-btn pp-dialog-ok">{p.import.card.confirm}</span>
+    </div>
+  </div>
+</section>
+
+<section class="container pp-split pp-split-rev">
+  <div class="pp-visual pp-shot reveal">
+    <img src={`${media}/request-checks.webp`} alt={p.checks.alt} width="1600" height="1000" loading="lazy" />
+  </div>
+  <div class="pp-text reveal">
+    <p class="kicker">{p.checks.kicker}</p>
+    <h2>{p.checks.title}</h2>
+    {p.checks.body.map((b) => <p class="pp-body">{b}</p>)}
+  </div>
+</section>
+
+<section class="container pp-block center">
+  <div class="narrow center reveal">
+    <p class="kicker">{p.auth.kicker}</p>
+    <h2>{p.auth.title}</h2>
+    <p class="pp-body">{p.auth.body}</p>
+  </div>
+  <ul class="pp-chips reveal">{c.auths.map((a) => <li class="pp-chip">{a}</li>)}</ul>
+</section>
+
+<section class="container pp-block">
+  <div class="grid-3 pp-grid">
+    {
+      p.tools.map((tool) => (
+        <div class="card reveal">
+          <span class="ico">
+            <Icon name={tool.icon} />
+          </span>
+          <h3 class="pp-card-title">{tool.title}</h3>
+          <p>{tool.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="container pp-split">
+  <div class="pp-text reveal">
+    <p class="kicker">{p.bridge.kicker}</p>
+    <h2>{p.bridge.title}</h2>
+    <p class="pp-body">{p.bridge.body}</p>
+    <a class="pp-more" href={`${home}product/workflows/`}>{p.bridge.more} →</a>
+  </div>
+  <div class="pp-visual pp-shot reveal">
+    <img src={`${media}/design-from-requests.webp`} alt={p.bridge.alt} width="1280" height="800" loading="lazy" />
+  </div>
+</section>
+
+<Waitlist lang={lang} />
